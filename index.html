@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CineWave — Watch Movies Online</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html">Cine<span>Wave</span></a>
+  <div class="sp"></div>
+  <input id="q" class="search" placeholder="Search movies..." autocomplete="off">
+</div></header>
+<main class="wrap">
+<div class="hero">
+  <div class="bg" style="background-image:url('assets/posters/spider-man-brand-new-day.jpg')"></div>
+  <div class="shade"></div>
+  <div class="inner">
+    <img class="poster" src="assets/posters/spider-man-brand-new-day.jpg" alt="">
+    <div><h2>Spider-Man: Brand New Day</h2><p>Spider-Man: Brand New Day is a 2026 American superhero film based on the Marvel Comics character Spider-Man. Produced by Columbia Pictures, Marvel Studios, and Pascal Pictures, and distributed by Sony Pictures Releasing, it is the 38th film in the Marvel Cinem</p>
+    <div class="btns"><a class="btn" href="movie/spider-man-brand-new-day.html">▶ Watch now</a></div></div>
+  </div>
+</div>
+<h2 class="sec">Latest Movies</h2>
+<div class="grid">
+<a class="card" href="movie/spider-man-brand-new-day.html" data-search="spider-man: brand new day action adventure sci-fi">
+  <div class="card-poster"><img src="assets/posters/spider-man-brand-new-day.jpg" alt="Spider-Man: Brand New Day" loading="lazy"></div>
+  <div class="card-body"><h3>Spider-Man: Brand New Day</h3>
+  <div class="card-meta"><span>2026</span><span>·</span><span></span></div></div>
+</a>
+<a class="card" href="movie/the-odyssey.html" data-search="the odyssey action fantasy">
+  <div class="card-poster"><img src="assets/posters/the-odyssey.jpg" alt="The Odyssey" loading="lazy"></div>
+  <div class="card-body"><h3>The Odyssey</h3>
+  <div class="card-meta"><span>2026</span><span>·</span><span></span></div></div>
+</a>
+<a class="card" href="movie/toy-story-5.html" data-search="toy story 5 animation comedy">
+  <div class="card-poster"><img src="assets/posters/toy-story-5.jpg" alt="Toy Story 5" loading="lazy"></div>
+  <div class="card-body"><h3>Toy Story 5</h3>
+  <div class="card-meta"><span>2026</span><span>·</span><span></span></div></div>
+</a>
+</div>
+</main>
+<footer>
+  <div>CineWave — watch movies &amp; series online.</div>
+</footer>
+<script>
+const q=document.getElementById('q');
+if(q){q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();
+document.querySelectorAll('.grid .card').forEach(c=>{c.style.display=(!v||c.dataset.search.includes(v))?'':'none';});});}
+</script>
+</body></html>
