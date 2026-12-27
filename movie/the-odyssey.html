@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Odyssey — CineWave</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="../index.html">Cine<span>Wave</span></a>
+  <div class="sp"></div>
+  <input id="q" class="search" placeholder="Search movies..." autocomplete="off">
+</div></header>
+<main class="wrap">
+<div class="mhead">
+  <img class="poster" src="../assets/posters/the-odyssey.jpg" alt="The Odyssey">
+  <div>
+    <h1>The Odyssey</h1>
+    <div class="chips"><span class="chip">2026</span><span class="chip">Action, Fantasy</span></div>
+    <p class="mdesc">The Odyssey is a 2026 epic action fantasy film written and directed by Christopher Nolan, who produced it with his wife Emma Thomas. An adaptation of Homer&#x27;s ancient Greek epic poem the Odyssey, it stars an ensemble cast including Matt Damon, Tom Holland, Anne Hathaway, Robert Pattinson, Lupita Nyong&#x27;o, Samantha Morton, Zendaya, and Charlize Theron. In the film, Odysseus (Damon), the Greek king of Ithaca, undergoes a long and perilous journey home after the Trojan War and encounters mythical beings as he attempts to reunite with his son Telemachus (Holland) and wife Penelope (Hathaway).</p>
+  </div>
+</div>
+<div class="player">
+  <div class="servers"></div>
+  <div class="frame"><iframe id="player" allowfullscreen allow="autoplay; fullscreen"></iframe></div>
+  <p class="hint">Agar ek server slow ho to dusra try karo — sab same movie hai.</p>
+</div>
+<h2 class="sec">More movies</h2>
+<div class="grid"><a class="card" href="../movie/spider-man-brand-new-day.html" data-search="spider-man: brand new day action adventure sci-fi">
+  <div class="card-poster"><img src="../assets/posters/spider-man-brand-new-day.jpg" alt="Spider-Man: Brand New Day" loading="lazy"></div>
+  <div class="card-body"><h3>Spider-Man: Brand New Day</h3>
+  <div class="card-meta"><span>2026</span><span>·</span><span></span></div></div>
+</a><a class="card" href="../movie/toy-story-5.html" data-search="toy story 5 animation comedy">
+  <div class="card-poster"><img src="../assets/posters/toy-story-5.jpg" alt="Toy Story 5" loading="lazy"></div>
+  <div class="card-body"><h3>Toy Story 5</h3>
+  <div class="card-meta"><span>2026</span><span>·</span><span></span></div></div>
+</a></div>
+</main>
+<footer>
+  <div>CineWave — watch movies &amp; series online.</div>
+</footer>
+<script>
+const fr=document.getElementById('player');
+const bs=document.querySelectorAll('.servers button');
+function play(b){bs.forEach(x=>x.classList.remove('on'));b.classList.add('on');fr.src=b.dataset.src;}
+bs.forEach(b=>b.addEventListener('click',()=>play(b)));
+if(bs.length)play(bs[0]);
+</script>
+</body></html>
