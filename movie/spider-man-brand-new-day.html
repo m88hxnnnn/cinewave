@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spider-Man: Brand New Day — CineWave</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="../index.html">Cine<span>Wave</span></a>
+  <div class="sp"></div>
+  <input id="q" class="search" placeholder="Search movies..." autocomplete="off">
+</div></header>
+<main class="wrap">
+<div class="mhead">
+  <img class="poster" src="../assets/posters/spider-man-brand-new-day.jpg" alt="Spider-Man: Brand New Day">
+  <div>
+    <h1>Spider-Man: Brand New Day</h1>
+    <div class="chips"><span class="chip">2026</span><span class="chip">Action, Adventure, Sci-Fi</span></div>
+    <p class="mdesc">Spider-Man: Brand New Day is a 2026 American superhero film based on the Marvel Comics character Spider-Man. Produced by Columbia Pictures, Marvel Studios, and Pascal Pictures, and distributed by Sony Pictures Releasing, it is the 38th film in the Marvel Cinematic Universe (MCU) and the fourth film in the MCU Spider-Man film series following Spider-Man: No Way Home (2021). The film was directed by Destin Daniel Cretton, written by Chris McKenna and Erik Sommers, and stars Tom Holland as Peter Parker / Spider-Man alongside Zendaya, Sadie Sink, Jacob Batalon, Jon Bernthal, Florence Pugh, Tramell Tillman, Marisa Tomei, and Mark Ruffalo. In the film, Parker is on his own and dedicated to protecting New York City as the hero Spider-Man. His personal struggles and overworking cause his superpowers to evolve while he faces a new telepathic threat.</p>
+  </div>
+</div>
+<div class="player">
+  <div class="servers"></div>
+  <div class="frame"><iframe id="player" allowfullscreen allow="autoplay; fullscreen"></iframe></div>
+  <p class="hint">Agar ek server slow ho to dusra try karo — sab same movie hai.</p>
+</div>
+<h2 class="sec">More movies</h2>
+<div class="grid"><a class="card" href="../movie/the-odyssey.html" data-search="the odyssey action fantasy">
+  <div class="card-poster"><img src="../assets/posters/the-odyssey.jpg" alt="The Odyssey" loading="lazy"></div>
+  <div class="card-body"><h3>The Odyssey</h3>
+  <div class="card-meta"><span>2026</span><span>·</span><span></span></div></div>
+</a><a class="card" href="../movie/toy-story-5.html" data-search="toy story 5 animation comedy">
+  <div class="card-poster"><img src="../assets/posters/toy-story-5.jpg" alt="Toy Story 5" loading="lazy"></div>
+  <div class="card-body"><h3>Toy Story 5</h3>
+  <div class="card-meta"><span>2026</span><span>·</span><span></span></div></div>
+</a></div>
+</main>
+<footer>
+  <div>CineWave — watch movies &amp; series online.</div>
+</footer>
+<script>
+const fr=document.getElementById('player');
+const bs=document.querySelectorAll('.servers button');
+function play(b){bs.forEach(x=>x.classList.remove('on'));b.classList.add('on');fr.src=b.dataset.src;}
+bs.forEach(b=>b.addEventListener('click',()=>play(b)));
+if(bs.length)play(bs[0]);
+</script>
+</body></html>
