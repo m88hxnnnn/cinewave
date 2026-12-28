@@ -25,14 +25,24 @@ const P=document.getElementById('player');
 const B=[...document.querySelectorAll('#srv button[data-i]')];
 const ST=document.getElementById('st');
 const AB=document.getElementById('autob');
-let cur=-1, auto=true, wd=null;
+let cur=-1, auto=true, wd=null, gen=0;
 function mark(){B.forEach(b=>b.classList.toggle('on', +b.dataset.i===cur)); AB.classList.toggle('on', auto);}
-function go(i){ if(i<0||i>=S.length) return; cur=i; clearTimeout(wd); mark(); P.src=S[i].embed;
-  ST.textContent='Server load ho raha hai…'; 
+async function probe(i){ try { await fetch(S[i].embed, {mode:'no-cors', cache:'no-store'}); return true; } catch(e){ return false; } }
+async function go(i){
+  if(i<0||i>=S.length) return;
+  cur=i; const my=++gen; clearTimeout(wd); mark();
+  ST.textContent='Server check ho raha hai…';
+  const ok = await probe(i);
+  if (my !== gen) return;
+  if (!ok) {
+    if (auto) { if (i+1 < S.length) return go(i+1); auto=false; mark(); ST.textContent='Sab servers down lag rahe hain — manually try karo.'; return; }
+    ST.textContent='Ye server reachable nahi — dusra choose karo.'; return;
+  }
+  P.src=S[i].embed;
+  ST.textContent='Server load ho raha hai…';
   wd=setTimeout(()=>{ if(cur===i && auto){ if(i+1<S.length) go(i+1); else { auto=false; mark(); ST.textContent='Sab servers try ho gaye — neeche se manually choose karo.'; } } }, 10000);
 }
 P.addEventListener('load',()=>{ if(cur>=0){ clearTimeout(wd); ST.textContent='▶ '+S[cur].name+' active'; } });
-P.addEventListener('error',()=>{ if(auto && cur+1<S.length) go(cur+1); });
 AB.onclick=()=>{ auto=true; go(0); };
 B.forEach(b=>b.onclick=()=>{ auto=false; go(+b.dataset.i); });
 document.getElementById('nextb').onclick=()=>{ go((cur+1)%S.length); };
