@@ -10,18 +10,32 @@
 </div></nav>
 <div class="mhero"><div class="bg" style="background-image:url('https://pbcdn.aoneroom.com/image/2026/11/27/5fe7e338c7b281b92c4bb585c5f10dd1.jpeg')"></div><div class="shade"></div>
 <div class="in"><img class="poster" src="../assets/posters/another-disaster-holiday-2026.jpg" alt=""><div>
-<h1>Another Disaster Holiday</h1><div class="chips"><span class="chip">2026</span><span class="chip gold">★ 6.7</span><span class="chip">Drama</span><span class="chip">South Africa</span></div><p class="mdesc">Another Disaster Holiday</p></div></div></div><div class="player"><div class="servers"><button data-src="https://bingeapi.st/embed/movie/tt45862036">Server 1 · BingeAPI</button><button data-src="https://vidsrc.sh/embed/movie/tt45862036">Server 2 · VidSrc</button></div>
+<h1>Another Disaster Holiday</h1><div class="chips"><span class="chip">2026</span><span class="chip gold">★ 6.7</span><span class="chip">Drama</span><span class="chip">South Africa</span></div><p class="mdesc">Another Disaster Holiday</p></div></div></div><div class="player"><div class="servers" id="srv"><button id="autob" class="on">⚡ Auto</button><button data-i="0">1 · BingeAPI</button><button data-i="1">2 · VidFast</button><button data-i="2">3 · VidSrc</button><button data-i="3">4 · Mapple</button><button data-i="4">5 · CinemaOS</button><button data-i="5">6 · VidNext</button></div>
+<div class="statusrow"><span id="st" class="status"></span><button id="nextb" class="nextb">⟳ Next server</button></div>
 <div class="frame"><iframe id="player" allowfullscreen allow="autoplay; fullscreen"></iframe></div>
-<p class="hint">Ek server slow ho to dusra try karo — sab same movie hai.</p></div>
+<p class="hint">Auto mode: ek server na chale to agla apne aap. Chaho to manual bhi select kar sakte ho.</p>
+<script>window.__SRV__=[{"name": "BingeAPI", "embed": "https://bingeapi.st/embed/movie/tt45862036"}, {"name": "VidFast", "embed": "https://vidfast.vc/movie/tt45862036"}, {"name": "VidSrc", "embed": "https://vidsrc.sh/embed/movie/tt45862036"}, {"name": "Mapple", "embed": "https://mapple.fun/watch/movie/tt45862036?autoPlay=true"}, {"name": "CinemaOS", "embed": "https://cinemaos.in/watch/movie/tt45862036"}, {"name": "VidNext", "embed": "https://vidnext.pro/movie/tt45862036"}];</script></div>
 <div class="row"><h2>More Like This<span></span></h2><div class="scroller"><a class="card" href="../movie/the-gods-must-be-crazy-ii-1990.html"><img loading="lazy" src="../assets/posters/the-gods-must-be-crazy-ii-1990.jpg" alt="The Gods Must Be Crazy II"><span class="r">★ 6.8</span><div class="t">The Gods Must Be Crazy II</div></a><a class="card" href="../movie/trading-places-2024.html"><img loading="lazy" src="../assets/posters/trading-places-2024.jpg" alt="Trading Places"><span class="r">★ 6.6</span><div class="t">Trading Places</div></a><a class="card" href="../movie/silverton-siege-2022.html"><img loading="lazy" src="../assets/posters/silverton-siege-2022.jpg" alt="Silverton Siege"><span class="r">★ 6.3</span><div class="t">Silverton Siege</div></a><a class="card" href="../movie/sniper-reloaded-2011.html"><img loading="lazy" src="../assets/posters/sniper-reloaded-2011.jpg" alt="Sniper: Reloaded"><span class="r">★ 5.4</span><div class="t">Sniper: Reloaded</div></a><a class="card" href="../movie/lobola-man-2024.html"><img loading="lazy" src="../assets/posters/lobola-man-2024.jpg" alt="Lobola Man"><span class="r">★ 4.7</span><div class="t">Lobola Man</div></a><a class="card" href="../movie/the-fix-2024.html"><img loading="lazy" src="../assets/posters/the-fix-2024.jpg" alt="The Fix"><span class="r">★ 4.7</span><div class="t">The Fix</div></a><a class="card" href="../movie/happiness-ever-after-2021.html"><img loading="lazy" src="../assets/posters/happiness-ever-after-2021.jpg" alt="Happiness Ever After"><span class="r">★ 4.7</span><div class="t">Happiness Ever After</div></a><a class="card" href="../movie/prey-2007.html"><img loading="lazy" src="../assets/posters/prey-2007.jpg" alt="Prey"><span class="r">★ 4.7</span><div class="t">Prey</div></a></div></div>
 <footer><div>CineWave — watch movies online. Sab content third-party embed sources se aata hai.</div></footer>
 <script>
 addEventListener('scroll',()=>{document.querySelector('nav.top').classList.toggle('solid',scrollY>30)},{passive:true});
 
-const fr=document.getElementById('player');
-const bs=document.querySelectorAll('.servers button');
-function play(b){bs.forEach(x=>x.classList.remove('on'));b.classList.add('on');fr.src=b.dataset.src;}
-bs.forEach(b=>b.addEventListener('click',()=>play(b)));
-if(bs.length)play(bs[0]);
+const S=window.__SRV__||[];
+const P=document.getElementById('player');
+const B=[...document.querySelectorAll('#srv button[data-i]')];
+const ST=document.getElementById('st');
+const AB=document.getElementById('autob');
+let cur=-1, auto=true, wd=null;
+function mark(){B.forEach(b=>b.classList.toggle('on', +b.dataset.i===cur)); AB.classList.toggle('on', auto);}
+function go(i){ if(i<0||i>=S.length) return; cur=i; clearTimeout(wd); mark(); P.src=S[i].embed;
+  ST.textContent='Server load ho raha hai…'; 
+  wd=setTimeout(()=>{ if(cur===i && auto){ if(i+1<S.length) go(i+1); else { auto=false; mark(); ST.textContent='Sab servers try ho gaye — neeche se manually choose karo.'; } } }, 10000);
+}
+P.addEventListener('load',()=>{ if(cur>=0){ clearTimeout(wd); ST.textContent='▶ '+S[cur].name+' active'; } });
+P.addEventListener('error',()=>{ if(auto && cur+1<S.length) go(cur+1); });
+AB.onclick=()=>{ auto=true; go(0); };
+B.forEach(b=>b.onclick=()=>{ auto=false; go(+b.dataset.i); });
+document.getElementById('nextb').onclick=()=>{ go((cur+1)%S.length); };
+if(S.length) go(0);
 </script>
 </body></html>
